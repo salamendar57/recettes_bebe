@@ -1,9 +1,9 @@
 // Service worker : l'app fonctionne hors ligne.
 // Changer VERSION à chaque mise à jour des fichiers pour forcer le rafraîchissement.
-const VERSION = 'ptits-plats-v3';
+const VERSION = 'ptits-plats-v4';
 const IMG_CACHE = 'ptits-plats-img';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/favicon-64.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'data/ingredients.js', 'data/r1.js', 'data/r2.js', 'data/r3.js', 'data/r4.js', 'data/famille.js', 'data/credits.js'];
+  'data/ingredients.js', 'data/r1.js', 'data/r2.js', 'data/r3.js', 'data/r4.js', 'data/r2b.js', 'data/r3b.js', 'data/r4b.js', 'data/famille.js', 'data/credits.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

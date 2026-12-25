@@ -13,7 +13,7 @@ window.ING = {
 'chocolat noir':{r:'E'}, 'chou-fleur':{r:'L',s:'9-4'}, 'citron':{r:'L'}, 'coing':{r:'L',s:'10-12'}, 'colin':{r:'V',a:['poisson'],m:1},
 'compote de pomme':{r:'E'}, 'concombre':{r:'L',s:'5-9'}, 'coquillettes':{r:'P',a:['gluten']}, 'coulis de tomate':{r:'E'},
 'courge butternut':{r:'L',s:'9-2'}, 'courgette':{r:'L',s:'6-10'}, 'courgette ronde':{r:'L',s:'6-9'}, 'crème de riz':{r:'B'},
-'crème fraîche':{r:'C',a:['lait']}, 'crevettes':{r:'V',a:['crustaces'],m:1}, 'cuisse de poulet':{r:'V',m:1}, 'cumin':{r:'X'},
+'crème fraîche':{r:'C',a:['lait']}, 'crevettes':{r:'V',a:['crustaces'],m:1}, 'cuisse de poulet':{r:'V',m:1}, 'cumin':{r:'X'},'ras-el-hanout':{r:'X'},'prune':{r:'L',s:'7-9'},'noix de coco râpée':{r:'E'},'farine de pois chiches':{r:'E'},'poivron vert':{r:'L',s:'7-10'},
 'curcuma':{r:'X'}, 'curry doux':{r:'X'}, 'eau':{r:'X',q:1}, 'eau de fleur d\'oranger':{r:'X'}, 'emmental':{r:'C',a:['lait']},
 'emmental râpé':{r:'C',a:['lait']}, 'épinards':{r:'L',s:'3-6,9-11'}, 'escalope de dinde':{r:'V',m:1}, 'farine':{r:'E',a:['gluten']},
 'farine de sarrasin':{r:'E'}, 'fécule de maïs':{r:'E'}, 'fenouil':{r:'L',s:'6-11'}, 'feta':{r:'C',a:['lait']}, 'figue':{r:'L',s:'8-10'},

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>P'tits plats</title>
+<title>À table !</title>
 <meta name="description" content="Recettes pour bébé par âge, recettes famille, planning des repas et liste de courses.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="P'tits plats">
+<meta name="apple-mobile-web-app-title" content="À table !">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -662,7 +662,7 @@ function openSettings(){
     <div id="syncOn" hidden><p id="syncWho"></p><p class="muted" id="syncStatus" role="status"></p>
       <div class="row-btns" style="margin:8px 0 0"><button class="btn small" id="syncBtn">Synchroniser maintenant</button><button class="btn ghost small" id="syncOff">Déconnecter</button></div></div>
     <form id="syncForm" hidden><p>Favoris, notes, planning et courses sont partagés via un fichier privé de votre compte GitHub (le même que le carnet de diversification).</p>
-      <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=P%27tits%20plats" target="_blank" rel="noopener">Créer une clé sur GitHub</a> : cochez seulement « gist », « No expiration », puis « Generate token ».</li><li>Collez-la ci-dessous, sur chaque téléphone.</li></ol>
+      <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=%C3%80%20table%20!" target="_blank" rel="noopener">Créer une clé sur GitHub</a> : cochez seulement « gist », « No expiration », puis « Generate token ».</li><li>Collez-la ci-dessous, sur chaque téléphone.</li></ol>
       <label class="sr" for="tok">Clé GitHub</label><input type="password" id="tok" placeholder="ghp_…" autocomplete="off">
       <p class="err" id="syncErr" role="alert"></p>
       <button class="btn small" type="submit">Connecter</button></form></div>
@@ -684,7 +684,7 @@ function openSettings(){
       <li>Éviter : noix entières, popcorn, carotte crue en rondelles, pomme crue dure, saucisse en rondelles.</li></ul></details></div>
   <div class="set"><h3>Photos</h3><details><summary>Crédits (${credList.length} photos Wikimedia Commons)</summary><ul class="credits">${credList.map(p=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a> — ${esc(p.by||'auteur inconnu')}, ${esc(p.lic)}</li>`).join('')}</ul></details>
     <p class="muted" style="font-size:.85rem">Les photos illustrent le plat de façon indicative.</p></div>
-  <p class="muted" style="text-align:center;font-size:.8rem">P'tits plats · ${ALL.filter(r=>!r.fam).length} recettes bébé · ${ALL.filter(r=>r.fam).length} recettes famille</p>`, sh=>{
+  <p class="muted" style="text-align:center;font-size:.8rem">À table ! · ${ALL.filter(r=>!r.fam).length} recettes bébé · ${ALL.filter(r=>r.fam).length} recettes famille</p>`, sh=>{
     sh.querySelector('#birth').addEventListener('change',e=>{ S.birth=e.target.value; UI.rec.age=0; save(); const m=ageMonths();
       sh.querySelector('#ageTxt').innerHTML=m!=null?`Bébé a <b>${m} mois</b> : recettes ${AGES[autoTranche()-1].l} proposées.`:'Non renseignée.'; render(); });
     sh.querySelector('#syncForm').addEventListener('submit',e=>{ e.preventDefault(); const t=sh.querySelector('#tok').value.trim(); if(!t){ setSyncStatus('Collez d\'abord la clé.',true); return; } connectSync(t); });
@@ -767,7 +767,7 @@ async function connectSync(token){
     }
     if(!gist){
       const now=Date.now(); Object.keys(flatten(S)).forEach(k=>S.meta[k]=now); persist();
-      gist=await gh('/gists',{method:'POST',body:JSON.stringify({description:'P\'tits plats (données de l\'app)',public:false,files:{[GIST_FILE]:{content:JSON.stringify({app:'ptits-plats',version:1,updatedAt:new Date().toISOString(),data:S})}}})});
+      gist=await gh('/gists',{method:'POST',body:JSON.stringify({description:'À table ! (données de l\'app)',public:false,files:{[GIST_FILE]:{content:JSON.stringify({app:'ptits-plats',version:1,updatedAt:new Date().toISOString(),data:S})}}})});
     }
     SYNC.gistId=gist.id; localStorage.setItem(SYNC_LS,JSON.stringify(SYNC)); localStorage.removeItem(LS+'-nocarnet');
     const t=document.getElementById('tok'); if(t) t.value='';

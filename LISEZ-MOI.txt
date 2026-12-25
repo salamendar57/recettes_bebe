@@ -1,4 +1,4 @@
-P'TITS PLATS : recettes pour bébé, en famille, planning et courses
+À TABLE ! : recettes pour bébé, en famille, planning et courses
 =================================================================
 
 Adresse de l'app : https://salamendar57.github.io/recettes_bebe/
@@ -11,13 +11,13 @@ Adresse de l'app : https://salamendar57.github.io/recettes_bebe/
    - Réglages (roue dentée en haut à droite) : saisir la date de naissance de bébé.
      L'app choisit seule la bonne tranche d'âge (6-8, 8-10, 10-12, 12 mois +).
    - Partage entre vos deux téléphones : si le carnet de diversification est déjà connecté
-     sur le téléphone, P'tits plats reprend sa clé tout seul. Sinon, coller la clé GitHub (droit « gist »).
+     sur le téléphone, À table ! reprend sa clé tout seul. Sinon, coller la clé GitHub (droit « gist »).
      Favoris, avis de bébé, planning et liste de courses sont alors partagés.
 
 3. Contenu
    - data/r1.js à r4.js : recettes par tranche d'âge. data/famille.js : recettes famille.
    - data/ingredients.js : rayons, allergènes, végétarien et saisons (déduits automatiquement pour chaque recette).
-   - img/ : photos libres de droits (Wikimedia Commons), crédits dans data/credits.js et dans les Réglages.
+   - data/credits.js : photos libres de droits (Wikimedia Commons, chargées par le téléphone), crédits aussi dans les Réglages.
 
 Mettre à jour l'app plus tard
    - Modifier les fichiers, augmenter VERSION dans sw.js (par ex. 'ptits-plats-v2'), puis renvoyer les fichiers sur GitHub.

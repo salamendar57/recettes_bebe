@@ -61,7 +61,7 @@ window.R = (window.R || []).concat([
  ing:['300 g pomme de terre','1 oignon','4 œuf','2 cs huile d\'olive'],
  st:['Cuire pommes de terre et oignon émincés à la poêle 15 min à feu doux.','Verser les œufs battus.','Cuire à couvert 10 min, retourner, cuire jusqu\'à ce que ce soit bien pris.','Couper en cubes.'],
  tx:'À attraper.'},
-{id:'a4-16',t:'Risotto aux asperges',a:4,ty:'repas',mn:30,d:2,p:3,frz:0,img:'asparagus-risotto',
+{id:'a4-16',t:'Risotto aux asperges',a:4,ty:'repas',mn:30,d:2,p:3,frz:0,img:'butternut-risotto',
  ing:['120 g riz rond','200 g asperges vertes','1 oignon','30 g parmesan','2 cs huile d\'olive','600 ml eau'],
  st:['Couper les asperges en tronçons, garder les pointes.','Faire suer l\'oignon, nacrer le riz.','Ajouter l\'eau chaude progressivement, 20 min, asperges à mi-cuisson.','Finir au parmesan.'],
  tx:'Fourchette.'},

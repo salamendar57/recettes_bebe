@@ -30,6 +30,7 @@ button{cursor:pointer}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
 img{display:block}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 
 /* En-tête */
@@ -389,9 +390,14 @@ const curAge=()=>UI.rec.age||autoTranche();
 
 // ---------- Rendu commun ----------
 const main=$('main');
-function photo(r,cls){
-  const ic=TYPE_IC[r.ty]||'🍽';
-  return `<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"${cls?` class="${cls}"`:''}><span class="ph-ic" aria-hidden="true">${ic}</span>`;
+// Photos Wikimedia Commons : 500 px dans les listes, 960 px dans le détail
+function photoUrl(key,big){
+  const c=(window.CREDITS||{})[key]; if(!c) return '';
+  return big?c.u:c.u.replace('/960px-','/500px-');
+}
+function photo(r,big){
+  const ic=TYPE_IC[r.ty]||'🍽', u=photoUrl(r.img,big);
+  return `${u?`<img src="${esc(u)}" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" ${big?'':'loading="lazy" '}decoding="async" onerror="this.remove()">`:''}<span class="ph-ic" aria-hidden="true">${ic}</span>`;
 }
 const noteOf=id=>S.note[id]&&S.note[id].v;
 const noteIc=v=>(NOTES.find(n=>n[0]===v)||[])[1]||'';
@@ -580,7 +586,7 @@ function detailHTML(){
   const outSeason=r.I.filter(i=>!inSeasonIng(i,MONTH)).map(i=>i.name);
   const cr=(window.CREDITS||{})[r.img];
   return `
-  <div class="hero">${photo(r)}<div class="hero-btns">
+  <div class="hero">${photo(r,true)}<div class="hero-btns">
     <button class="round" data-act="close" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
     <button class="round ${fav?'on':''}" data-act="fav" aria-pressed="${fav}" aria-label="${fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" fill="${fav?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.4 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></button></div></div>
   <div class="det" tabindex="-1">
@@ -645,7 +651,8 @@ function openFilters(){
 // ---------- Réglages ----------
 function openSettings(){
   const m=ageMonths();
-  const cr=window.CREDITS||{};
+  const cr=window.CREDITS||{}, seen=new Set();
+  const credList=Object.values(cr).filter(p=>!seen.has(p.url)&&seen.add(p.url)).sort((a,b)=>a.t.localeCompare(b.t,'fr'));
   openSheet(`<h2>Réglages</h2>
   <div class="set"><h3>Bébé</h3>
     <label for="birth" class="muted" style="font-size:.9rem">Date de naissance (choisit automatiquement la bonne tranche d'âge)</label>
@@ -659,7 +666,7 @@ function openSettings(){
       <label class="sr" for="tok">Clé GitHub</label><input type="password" id="tok" placeholder="ghp_…" autocomplete="off">
       <p class="err" id="syncErr" role="alert"></p>
       <button class="btn small" type="submit">Connecter</button></form></div>
-  <div class="set"><h3>Hors ligne</h3><p class="muted">Les photos s'enregistrent au fur et à mesure. Pour tout avoir sans réseau :</p><button class="btn ghost small" id="dlAll">Enregistrer toutes les photos</button><p class="muted" id="dlTxt" role="status"></p></div>
+  <div class="set"><h3>Hors ligne</h3><p class="muted">Les photos s'enregistrent au fur et à mesure. Pour tout avoir sans réseau (environ 40 Mo, plutôt en wifi) :</p><button class="btn ghost small" id="dlAll">Enregistrer toutes les photos</button><p class="muted" id="dlTxt" role="status"></p></div>
   <div class="set"><h3>Repères par âge</h3>
     <details><summary>Les règles de base</summary><ul>
       <li>Pas de sel ni de sucre ajouté avant 1 an. Pas de miel avant 1 an.</li>
@@ -675,7 +682,7 @@ function openSettings(){
       <li>Couper raisins, tomates cerises et billes en quatre dans la longueur.</li>
       <li>Haut-le-cœur ≠ étouffement : le réflexe nauséeux est normal et protège bébé.</li>
       <li>Éviter : noix entières, popcorn, carotte crue en rondelles, pomme crue dure, saucisse en rondelles.</li></ul></details></div>
-  <div class="set"><h3>Photos</h3><details><summary>Crédits (${Object.keys(cr).length} photos Wikimedia Commons)</summary><ul class="credits">${Object.keys(cr).sort().map(k=>`<li><a href="${esc(cr[k].url)}" target="_blank" rel="noopener">${esc(cr[k].t.replace(/^File:/,''))}</a> — ${esc(cr[k].by||'auteur inconnu')}, ${esc(cr[k].lic)}</li>`).join('')}</ul></details>
+  <div class="set"><h3>Photos</h3><details><summary>Crédits (${credList.length} photos Wikimedia Commons)</summary><ul class="credits">${credList.map(p=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a> — ${esc(p.by||'auteur inconnu')}, ${esc(p.lic)}</li>`).join('')}</ul></details>
     <p class="muted" style="font-size:.85rem">Les photos illustrent le plat de façon indicative.</p></div>
   <p class="muted" style="text-align:center;font-size:.8rem">P'tits plats · ${ALL.filter(r=>!r.fam).length} recettes bébé · ${ALL.filter(r=>r.fam).length} recettes famille</p>`, sh=>{
     sh.querySelector('#birth').addEventListener('change',e=>{ S.birth=e.target.value; UI.rec.age=0; save(); const m=ageMonths();
@@ -689,13 +696,14 @@ function openSettings(){
   });
 }
 async function downloadAll(){
-  const keys=[...new Set(ALL.map(r=>r.img))]; let ok=0;
+  const keys=[...new Set(ALL.map(r=>r.img))].filter(k=>(window.CREDITS||{})[k]);
+  const urls=[...new Set(keys.flatMap(k=>[photoUrl(k,false),photoUrl(k,true)]))]; let ok=0;
   const t=$('dlTxt'); const btn=$('dlAll'); btn.disabled=true;
-  for(let i=0;i<keys.length;i+=6){
-    await Promise.all(keys.slice(i,i+6).map(k=>fetch('img/'+k+'.jpg').then(r=>{if(r.ok) ok++;}).catch(()=>{})));
-    if(t) t.textContent=`${ok} / ${keys.length} photos enregistrées…`;
+  for(let i=0;i<urls.length;i+=6){
+    await Promise.all(urls.slice(i,i+6).map(u=>fetch(u,{mode:'cors',referrerPolicy:'no-referrer'}).then(r=>{if(r.ok) ok++;}).catch(()=>{})));
+    if(t) t.textContent=`${ok} / ${urls.length} images enregistrées…`;
   }
-  if(t) t.textContent=`${ok} photos disponibles hors ligne.`; btn.disabled=false;
+  if(t) t.textContent=ok===urls.length?'Toutes les photos sont disponibles hors ligne.':`${ok} / ${urls.length} images enregistrées. Relancez pour compléter.`; btn.disabled=false;
 }
 
 // ---------- Synchronisation (Gist GitHub privé, partagé avec le carnet) ----------
@@ -802,12 +810,11 @@ function dropLayer(){
   const el=stack.pop(); if(!el) return;
   el.remove();
   if(el.classList.contains('view')) DET=null;
-  if(stack.length&&topLayer().classList.contains('view')){ const id=topLayer().dataset; }
   if(!stack.length) document.body.style.overflow='';
   if(el._prev&&el._prev.focus) try{ el._prev.focus({preventScroll:true}); }catch(e){}
 }
 function closeTop(){ if(stack.length) history.back(); }
-window.addEventListener('popstate',()=>{ dropLayer(); if(stack.length&&topLayer().classList.contains('view')&&!DET){ /* revenir au détail précédent */ } });
+window.addEventListener('popstate',()=>dropLayer());
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&stack.length) closeTop(); });
 
 // ---------- Actions ----------

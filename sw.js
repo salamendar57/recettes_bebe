@@ -12,7 +12,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG_CACHE).map(k => caches.delete(k))))
+      // Seulement nos propres anciens caches : le carnet de diversification partage la même origine
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('ptits-plats') && k !== VERSION && k !== IMG_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -32,10 +33,10 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Photos : cache dédié conservé entre les versions
-  if (url.origin === location.origin && url.pathname.includes('/img/')) {
+  // Photos (Wikimedia Commons) : cache dédié conservé entre les versions
+  if (url.hostname === 'thumb.wikimedia.org' || url.hostname === 'upload.wikimedia.org') {
     e.respondWith(
-      caches.open(IMG_CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; })))
+      caches.open(IMG_CACHE).then(c => c.match(req.url).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req.url, res.clone()); return res; })))
     );
     return;
   }
